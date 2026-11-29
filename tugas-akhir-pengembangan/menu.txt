@@ -1,0 +1,30 @@
+Nasi Goreng Spesial|25000|1|1
+Ayam Geprek|22000|1|1
+Mie Goreng|18000|1|1
+Soto Ayam|20000|1|1
+Nasi Ayam Bakar|28000|1|1
+Nasi Ayam Crispy|25000|1|1
+Bakso Kuah|20000|1|1
+Seblak|18000|1|1
+Kwetiau Goreng|22000|1|1
+Nasi Rendang|30000|1|1
+Es Teh Manis|5000|2|1
+Teh Hangat|5000|2|1
+Jus Jeruk|10000|2|1
+Jus Alpukat|15000|2|1
+Es Kopi Susu|15000|2|1
+Kopi Hitam|8000|2|1
+Cokelat Dingin|12000|2|1
+Matcha Latte|16000|2|1
+Air Mineral|4000|2|1
+Es Lemon Tea|9000|2|1
+Kentang Goreng|15000|3|1
+Pisang Goreng|12000|3|1
+Tahu Crispy|10000|3|1
+Tempe Mendoan|10000|3|1
+Cireng|10000|3|1
+Risoles|12000|3|1
+Roti Bakar|15000|3|1
+Sosis Bakar|13000|3|1
+Nugget Ayam|14000|3|1
+Dimsum|18000|3|1
