@@ -9,12 +9,22 @@
 
 char namaPengguna[MAKS_USER][20];
 char kataSandi[MAKS_USER][20];
+char namaPencarian[20];
 int statusAdmin[MAKS_USER];
 int salahLogin[MAKS_USER];
 int statusBan[MAKS_USER];
 int jumlahPengguna = 0;
 
-char namaMenu[MAKS_MENU][40];
+char namaMenu[MAKS_MENU][40] = {
+    "Nasi Goreng Spesial", "Ayam Geprek", "Mie Goreng", "Soto Ayam",
+    "Nasi Ayam Bakar", "Nasi Ayam Crispy", "Bakso Kuah", "Seblak",
+    "Kwetiau Goreng", "Nasi Rendang", "Es Teh Manis", "Teh Hangat",
+    "Jus Jeruk", "Jus Alpukat", "Es Kopi Susu", "Kopi Hitam",
+    "Cokelat Dingin", "Matcha Latte", "Air Mineral", "Es Lemon Tea",
+    "Kentang Goreng", "Pisang Goreng", "Tahu Crispy", "Tempe Mendoan",
+    "Cireng", "Risoles", "Roti Bakar", "Sosis Bakar", "Nugget Ayam",
+    "Dimsum"
+};
 int hargaMenu[MAKS_MENU];
 int jenisMenu[MAKS_MENU];
 int statusMenu[MAKS_MENU];
@@ -139,20 +149,20 @@ void tampilHarga(int harga) {
     printf("Rp%s", hasil);
 }
 
-const char *namaJenisMenu(int jenis) {
-    if (jenis == 1) return "Makanan";
-    if (jenis == 2) return "Minuman";
-    return "Cemilan";
+void tampilJenisMenu(int jenis, int lebar) {
+    if (jenis == 1) printf("%-*s", lebar, "Makanan");
+    else if (jenis == 2) printf("%-*s", lebar, "Minuman");
+    else printf("%-*s", lebar, "Cemilan");
 }
 
-const char *namaJenisPesanan(int jenis) {
-    if (jenis == 1) return "Makan di tempat";
-    return "Dibawa pulang";
+void tampilJenisPesanan(int jenis, int lebar) {
+    if (jenis == 1) printf("%-*s", lebar, "Makan di tempat");
+    else printf("%-*s", lebar, "Dibawa pulang");
 }
 
-const char *namaMetode(int metode) {
-    if (metode == 1) return "Tunai";
-    return "Transfer DANA";
+void tampilMetode(int metode) {
+    if (metode == 1) printf("Tunai");
+    else printf("Transfer DANA");
 }
 
 int indeksMenu(int jenis, int nomor) {
@@ -169,8 +179,7 @@ int indeksMenu(int jenis, int nomor) {
     return -1;
 }
 
-void tambahMenuAwal(int posisi, const char *nama, int harga, int jenis) {
-    strcpy(namaMenu[posisi], nama);
+void tambahMenuAwal(int posisi, int harga, int jenis) {
     hargaMenu[posisi] = harga;
     jenisMenu[posisi] = jenis;
     statusMenu[posisi] = 1;
@@ -184,38 +193,36 @@ void dataAwal() {
     statusBan[0] = 0;
     jumlahPengguna = 1;
 
-    tambahMenuAwal(0, "Nasi Goreng Spesial", 25000, 1);
-    tambahMenuAwal(1, "Ayam Geprek", 22000, 1);
-    tambahMenuAwal(2, "Mie Goreng", 18000, 1);
-    tambahMenuAwal(3, "Soto Ayam", 20000, 1);
-    tambahMenuAwal(4, "Nasi Ayam Bakar", 28000, 1);
-    tambahMenuAwal(5, "Nasi Ayam Crispy", 25000, 1);
-    tambahMenuAwal(6, "Bakso Kuah", 20000, 1);
-    tambahMenuAwal(7, "Seblak", 18000, 1);
-    tambahMenuAwal(8, "Kwetiau Goreng", 22000, 1);
-    tambahMenuAwal(9, "Nasi Rendang", 30000, 1);
-
-    tambahMenuAwal(10, "Es Teh Manis", 5000, 2);
-    tambahMenuAwal(11, "Teh Hangat", 5000, 2);
-    tambahMenuAwal(12, "Jus Jeruk", 10000, 2);
-    tambahMenuAwal(13, "Jus Alpukat", 15000, 2);
-    tambahMenuAwal(14, "Es Kopi Susu", 15000, 2);
-    tambahMenuAwal(15, "Kopi Hitam", 8000, 2);
-    tambahMenuAwal(16, "Cokelat Dingin", 12000, 2);
-    tambahMenuAwal(17, "Matcha Latte", 16000, 2);
-    tambahMenuAwal(18, "Air Mineral", 4000, 2);
-    tambahMenuAwal(19, "Es Lemon Tea", 9000, 2);
-
-    tambahMenuAwal(20, "Kentang Goreng", 15000, 3);
-    tambahMenuAwal(21, "Pisang Goreng", 12000, 3);
-    tambahMenuAwal(22, "Tahu Crispy", 10000, 3);
-    tambahMenuAwal(23, "Tempe Mendoan", 10000, 3);
-    tambahMenuAwal(24, "Cireng", 10000, 3);
-    tambahMenuAwal(25, "Risoles", 12000, 3);
-    tambahMenuAwal(26, "Roti Bakar", 15000, 3);
-    tambahMenuAwal(27, "Sosis Bakar", 13000, 3);
-    tambahMenuAwal(28, "Nugget Ayam", 14000, 3);
-    tambahMenuAwal(29, "Dimsum", 18000, 3);
+    tambahMenuAwal(0, 25000, 1);
+    tambahMenuAwal(1, 22000, 1);
+    tambahMenuAwal(2, 18000, 1);
+    tambahMenuAwal(3, 20000, 1);
+    tambahMenuAwal(4, 28000, 1);
+    tambahMenuAwal(5, 25000, 1);
+    tambahMenuAwal(6, 20000, 1);
+    tambahMenuAwal(7, 18000, 1);
+    tambahMenuAwal(8, 22000, 1);
+    tambahMenuAwal(9, 30000, 1);
+    tambahMenuAwal(10, 5000, 2);
+    tambahMenuAwal(11, 5000, 2);
+    tambahMenuAwal(12, 10000, 2);
+    tambahMenuAwal(13, 15000, 2);
+    tambahMenuAwal(14, 15000, 2);
+    tambahMenuAwal(15, 8000, 2);
+    tambahMenuAwal(16, 12000, 2);
+    tambahMenuAwal(17, 16000, 2);
+    tambahMenuAwal(18, 4000, 2);
+    tambahMenuAwal(19, 9000, 2);
+    tambahMenuAwal(20, 15000, 3);
+    tambahMenuAwal(21, 12000, 3);
+    tambahMenuAwal(22, 10000, 3);
+    tambahMenuAwal(23, 10000, 3);
+    tambahMenuAwal(24, 10000, 3);
+    tambahMenuAwal(25, 12000, 3);
+    tambahMenuAwal(26, 15000, 3);
+    tambahMenuAwal(27, 13000, 3);
+    tambahMenuAwal(28, 14000, 3);
+    tambahMenuAwal(29, 18000, 3);
     jumlahMenu = 30;
 
     strcpy(kodeDiskon[0], "HEMAT10");
@@ -232,10 +239,10 @@ void dataAwal() {
     jumlahDiskon = 2;
 }
 
-int cariPengguna(const char *nama) {
+int cariPengguna() {
     int i;
     for (i = 0; i < jumlahPengguna; i++) {
-        if (strcmp(namaPengguna[i], nama) == 0) return i;
+        if (strcmp(namaPengguna[i], namaPencarian) == 0) return i;
     }
     return -1;
 }
@@ -358,7 +365,8 @@ int login() {
 
     if (strcmp(nama, "0") == 0) return 0;
 
-    indeks = cariPengguna(nama);
+    strcpy(namaPencarian, nama);
+    indeks = cariPengguna();
     if (indeks == -1) {
         printf("Username tidak ditemukan.\n");
         return 0;
@@ -404,9 +412,11 @@ void registerUser() {
 
     printf("Username baru: ");
     scanf("%19s", nama);
-    while (cariPengguna(nama) != -1) {
+    strcpy(namaPencarian, nama);
+    while (cariPengguna() != -1) {
         printf("Username sudah digunakan. Masukkan yang lain: ");
         scanf("%19s", nama);
+        strcpy(namaPencarian, nama);
     }
 
     printf("Password baru: ");
@@ -427,7 +437,9 @@ void tampilSatuJenisMenu(int jenis, int modePesan) {
     int nomor = 0;
     char harga[40];
 
-    printf("\n%s\n", namaJenisMenu(jenis));
+    printf("\n");
+    tampilJenisMenu(jenis, 0);
+    printf("\n");
     garisBiasa();
     printf("%-3s %-24s %-12s %-10s\n", "ID", "Nama", "Harga", "Status");
     garisBiasa();
@@ -478,7 +490,9 @@ void tambahMenuKeKeranjang(int jenis) {
     int i;
 
     tampilSatuJenisMenu(jenis, 1);
-    printf("\nMasukkan ID %s (0 = lanjut): ", namaJenisMenu(jenis));
+    printf("\nMasukkan ID ");
+    tampilJenisMenu(jenis, 0);
+    printf(" (0 = lanjut): ");
 
     while (1) {
         nomor = inputAngka(0, 10);
@@ -515,7 +529,9 @@ void tambahMenuKeKeranjang(int jenis) {
         }
 
         printf("%s x%d masuk ke pesanan.\n", namaMenu[indeks], jumlah);
-        printf("Tambah %s lagi (0 = lanjut): ", namaJenisMenu(jenis));
+        printf("Tambah ");
+        tampilJenisMenu(jenis, 0);
+        printf(" lagi (0 = lanjut): ");
     }
 }
 
@@ -663,7 +679,9 @@ int konfirmasiPesanan() {
             garisHalaman();
         printf("|                       KONFIRMASI PESANAN                       |\n");
         garisHalaman();
-        printf("Jenis pesanan : %s\n", namaJenisPesanan(jenisPesanan));
+        printf("Jenis pesanan : ");
+        tampilJenisPesanan(jenisPesanan, 0);
+        printf("\n");
         printf("Kode diskon   : %s", persenTerpilih > 0 ? kodeTerpilih : "Tidak ada");
         if (persenTerpilih > 0) printf(" (%d%%)", persenTerpilih);
         printf("\n");
@@ -707,8 +725,11 @@ void tampilStruk(int subtotal, int diskon, int total, int metode, int uangBayar,
     printf("|                         STRUK PEMBAYARAN                       |\n");
     garisHalaman();
     printf("Pelanggan : %s\n", namaPengguna[penggunaLogin]);
-    printf("Jenis     : %s\n", namaJenisPesanan(jenisPesanan));
-    printf("Metode    : %s\n", namaMetode(metode));
+    printf("Jenis     : ");
+    tampilJenisPesanan(jenisPesanan, 0);
+    printf("\nMetode    : ");
+    tampilMetode(metode);
+    printf("\n");
     if (metode == 2) printf("DANA      : 082142816496\n");
     garisBiasa();
 
@@ -884,7 +905,9 @@ void ubahMenu() {
     garisBiasa();
     printf("Menu   : %s\n", namaMenu[indeks]);
     printf("Harga  : "); tampilHarga(hargaMenu[indeks]); printf("\n");
-    printf("Jenis  : %s\n", namaJenisMenu(jenisMenu[indeks]));
+    printf("Jenis  : ");
+    tampilJenisMenu(jenisMenu[indeks], 0);
+    printf("\n");
     printf("Status : %s\n", statusMenu[indeks] ? "Tersedia" : "Habis");
     garisBiasa();
     printf("[1] Ubah nama\n");
@@ -1109,7 +1132,9 @@ void laporanTransaksi() {
             if (jenisMenu[i] != j) continue;
             nomor++;
             for (transaksi = 0; transaksi < jumlahTransaksi; transaksi++) jumlahTerjual += transaksiJumlahItem[transaksi][i];
-            printf("%-4d %-30s %-12s %-10d\n", nomor, namaMenu[i], namaJenisMenu(j), jumlahTerjual);
+            printf("%-4d %-30s ", nomor, namaMenu[i]);
+            tampilJenisMenu(j, 12);
+            printf(" %-10d\n", jumlahTerjual);
         }
         if (j < 3) garisBiasa();
     }
@@ -1122,7 +1147,9 @@ void laporanTransaksi() {
 
     for (i = 0; i < jumlahTransaksi; i++) {
         formatRupiah(transaksiSubtotal[i], harga);
-        printf("%-4d %-15s %-20s Rp%-12s ", i + 1, transaksiPengguna[i], namaJenisPesanan(transaksiJenis[i]), harga);
+        printf("%-4d %-15s ", i + 1, transaksiPengguna[i]);
+        tampilJenisPesanan(transaksiJenis[i], 20);
+        printf(" Rp%-12s ", harga);
         formatRupiah(transaksiTotal[i], harga);
         printf("Rp%-12s\n", harga);
     }
