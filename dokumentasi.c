@@ -137,29 +137,73 @@ void tungguEnter() {
 // Baris 72: Menutup blok fungsi, perulangan, atau kondisi yang sebelumnya dibuka.
 }
 
-// Baris 74: Membaca angka dan mengulang permintaan sampai nilainya berada dalam rentang yang diizinkan.
-int inputAngka(int minimum, int maksimum) {
-// Baris 75: Mendeklarasikan `angka` untuk angka masukan yang sedang divalidasi.
+// Baris 76: Membaca angka dan mengulang permintaan sampai nilainya berada dalam rentang yang diizinkan.
+int inputAngka(int minimum, int maksimum)
+{
+// Baris 78: Mendeklarasikan `angka` untuk angka masukan yang sedang divalidasi.
     int angka;
-// Baris 76: Mengulang blok selama kondisi `1` masih benar.
-    while (1) {
-// Baris 77: Memeriksa kondisi `scanf("%d", &angka) == 1` sebelum menjalankan cabang berikutnya.
-        if (scanf("%d", &angka) == 1) {
-// Baris 78: Mengulang blok selama kondisi `getchar() != '\n'` masih benar.
-            while (getchar() != '\n') {}
-// Baris 79: Memeriksa kondisi `angka >= minimum && angka <= maksimum` sebelum menjalankan cabang berikutnya.
-            if (angka >= minimum && angka <= maksimum) return angka;
-// Baris 80: Menjalankan cabang alternatif ketika kondisi sebelumnya tidak terpenuhi.
-        } else {
-// Baris 81: Mengulang blok selama kondisi `getchar() != '\n'` masih benar.
-            while (getchar() != '\n') {}
-// Baris 82: Menutup blok fungsi, perulangan, atau kondisi yang sebelumnya dibuka.
+// Baris 79: Mengulang blok selama kondisi `1` masih benar.
+    while (1)
+    {
+// Baris 81: Mendeklarasikan array `teks` untuk menampung masukan angka sebagai teks.
+        char teks[40];
+// Baris 82: Mendeklarasikan `i` sebagai indeks array dan menginisialisasinya ke nol.
+        int i = 0;
+// Baris 83: Mendeklarasikan `valid` sebagai penanda apakah masukan memenuhi format.
+        int valid = 1;
+// Baris 84: Mendeklarasikan `karakter` untuk menyimpan karakter yang dibaca.
+        char karakter;
+
+// Baris 86: Membaca karakter sampai akhir baris atau sampai array hampir penuh.
+        while ((karakter = getchar()) != '\n' && i < 39)
+        {
+// Baris 88: Menyimpan karakter masukan pada posisi `i` di array `teks`.
+            teks[i] = karakter;
+// Baris 89: Memajukan indeks untuk karakter berikutnya.
+            i++;
         }
-// Baris 83: Menampilkan teks atau data terformat kepada pengguna.
+// Baris 91: Memeriksa apakah masih ada karakter tersisa setelah array penuh.
+        if (karakter != '\n')
+        {
+// Baris 93: Membaca sisa karakter sampai akhir baris.
+            while (getchar() != '\n')
+            {
+            }
+        }
+// Baris 97: Mengakhiri isi array `teks` dengan karakter null.
+        teks[i] = '\0';
+
+// Baris 99: Menginisialisasi nilai angka sebelum konversi.
+        angka = 0;
+// Baris 100: Menolak masukan kosong.
+        if (i == 0)
+// Baris 101: Menandai masukan kosong sebagai tidak valid.
+            valid = 0;
+
+// Baris 103: Memeriksa setiap karakter dalam array `teks`.
+        for (i = 0; teks[i] != '\0'; i++)
+        {
+// Baris 105: Memeriksa apakah karakter saat ini merupakan digit.
+            if (teks[i] >= '0' && teks[i] <= '9')
+            {
+// Baris 107: Menambahkan digit ke nilai angka.
+                angka = angka * 10 + (teks[i] - '0');
+            }
+            else
+            {
+// Baris 111: Menandai masukan yang mengandung karakter selain digit sebagai tidak valid.
+                valid = 0;
+            }
+        }
+
+// Baris 115: Memeriksa validitas masukan dan batas angka.
+        if (valid == 1 && angka >= minimum && angka <= maksimum)
+// Baris 116: Mengembalikan angka yang sudah lolos validasi.
+            return angka;
+
+// Baris 118: Menampilkan pesan kesalahan beserta rentang angka yang diterima.
         printf("Input salah. Masukkan angka %d sampai %d: ", minimum, maksimum);
-// Baris 84: Menutup blok fungsi, perulangan, atau kondisi yang sebelumnya dibuka.
     }
-// Baris 85: Menutup blok fungsi, perulangan, atau kondisi yang sebelumnya dibuka.
 }
 
 // Baris 87: Membaca harga berupa digit dan titik, mengubahnya menjadi angka, lalu menolak masukan tidak valid.
