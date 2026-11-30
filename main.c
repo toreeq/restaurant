@@ -70,11 +70,7 @@ void garisBiasa()
 void tungguEnter()
 {
     printf("\nTekan ENTER untuk melanjutkan...");
-    int karakter;
-    do
-    {
-        karakter = getchar();
-    } while (karakter != '\n' && karakter != EOF);
+    getchar();
 }
 
 int inputAngka(int minimum, int maksimum)
@@ -85,33 +81,16 @@ int inputAngka(int minimum, int maksimum)
         char teks[40];
         int i = 0;
         int valid = 1;
-        int karakter;
+        char karakter;
 
-        while ((karakter = getchar()) != EOF &&
-               (karakter == '\n' || karakter == '\r' || karakter == ' '))
-        {
-        }
-
-        if (karakter != EOF)
+        while ((karakter = getchar()) != '\n' && i < 39)
         {
             teks[i] = karakter;
             i++;
         }
-
-        while (karakter != EOF && karakter != '\n' && karakter != '\r' && i < 39)
+        if (karakter != '\n')
         {
-            karakter = getchar();
-            if (karakter != EOF && karakter != '\n' && karakter != '\r')
-            {
-                teks[i] = karakter;
-                i++;
-            }
-        }
-
-        if (karakter != EOF && karakter != '\n' && karakter != '\r')
-        {
-            while ((karakter = getchar()) != EOF &&
-                   karakter != '\n' && karakter != '\r')
+            while (getchar() != '\n')
             {
             }
         }
