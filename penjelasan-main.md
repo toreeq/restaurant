@@ -6,7 +6,6 @@
 
 - `stdio.h` untuk input dan output.
 - `string.h` untuk pengolahan teks.
-- `stdlib.h` untuk konversi angka.
 
 ## Konstanta
 
@@ -65,7 +64,7 @@ Nilai rating 45 berarti 4.5.
 - `garis()` mencetak pembatas.
 - `enter()` menunggu Enter.
 - `readLine()` membaca input teks.
-- `inputAngka()` memvalidasi rentang angka.
+- `inputAngka()` memeriksa digit dan memvalidasi rentang angka.
 - `inputHarga()` memvalidasi harga.
 - `formatRupiah()` dan `tampilHarga()` mengatur tampilan rupiah.
 - `tampilJenis()`, `tampilPesanan()`, dan `tampilMetode()` mengubah kode menjadi teks.

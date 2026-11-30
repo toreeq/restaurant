@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <string.h>
-#include <stdlib.h>
 
 #define MAX_USER 50
 #define MAX_MENU 30
@@ -54,21 +53,33 @@ void enter() {
     fgets(temp, sizeof(temp), stdin);
 }
 
-void readLine(char *teks, int ukuran) {
+void readLine(char teks[], int ukuran) {
     fgets(teks, ukuran, stdin);
     // Hilangkan line break agar nilai string dapat dibandingkan langsung.
     teks[strcspn(teks, "\r\n")] = '\0';
 }
 
 int inputAngka(int min, int max) {
-    char teks[40], *akhir;
-    long angka;
+    char teks[40];
+    int angka, i, valid;
 
     while (1) {
         readLine(teks, sizeof(teks));
-        angka = strtol(teks, &akhir, 10);
-        if (*akhir == '\0' && angka >= min && angka <= max)
-            return (int)angka;
+        angka = 0;
+        valid = teks[0] != '\0';
+        for (i = 0; teks[i] != '\0'; i++) {
+            if (teks[i] < '0' || teks[i] > '9') {
+                valid = 0;
+                break;
+            }
+            if (angka > max / 10 || (angka == max / 10 && teks[i] - '0' > max % 10)) {
+                valid = 0;
+                break;
+            }
+            angka = angka * 10 + teks[i] - '0';
+        }
+        if (valid && angka >= min && angka <= max)
+            return angka;
         printf("Input salah. Masukkan angka %d sampai %d: ", min, max);
     }
 }
@@ -96,7 +107,7 @@ int inputHarga() {
     }
 }
 
-void formatRupiah(int angka, char hasil[40]) {
+void formatRupiah(int angka, char hasil[]) {
     char temp[40], balik[40];
     int panjang, i, j = 0, hitung = 0;
 
@@ -188,7 +199,7 @@ void dataAwal() {
     aktifDiskon[1] = 1;
 }
 
-int cariUser(char *nama) {
+int cariUser(char nama[]) {
     int i;
     for (i = 0; i < jumlahUser; i++)
         if (strcmp(namaPengguna[i], nama) == 0)

@@ -11,7 +11,7 @@
  *
  * stdio.h digunakan untuk input dan output.
  * string.h digunakan untuk pengolahan username, password, nama, dan kode.
- * stdlib.h digunakan untuk konversi input angka dengan strtol.
+ * Input angka divalidasi dengan memeriksa setiap karakter.
  */
 
 /*
