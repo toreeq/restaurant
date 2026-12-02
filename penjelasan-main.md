@@ -196,13 +196,15 @@ Contoh:
 
 `readLine(char teks[], int ukuran)` membaca satu baris dengan `fgets()`, lalu menghapus karakter `\r` atau `\n` pada akhir teks. Penghapusan ini membuat string dapat dibandingkan dengan `strcmp()` secara langsung.
 
-`inputAngka(int min, int max)` memeriksa input satu karakter demi satu karakter. Input valid hanya jika semua karakter adalah angka dan hasilnya berada dalam rentang `min` sampai `max`. Fungsi ini mengulangi permintaan sampai input valid diberikan.
+`inputAngka(int min, int max)` membaca satu bilangan bulat dan memeriksa apakah nilainya berada dalam rentang `min` sampai `max`. Jika input bukan bilangan bulat atau di luar rentang, fungsi meminta input kembali.
 
-`inputHarga()` menerima teks harga, mengabaikan titik atau tanda lain secara ketat, dan hanya menerima angka yang menghasilkan nilai lebih dari `0`.
+`inputHarga()` membaca bilangan bulat positif dan meminta input kembali jika teks bukan angka atau nilainya tidak positif. Harga disimpan sebagai `int`, sehingga tetap mengikuti kapasitas tipe data tersebut.
+
+`inputRating()` membaca rating desimal dari `1.0` sampai `5.0`, lalu membulatkannya ke satu angka di belakang koma sebelum disimpan sebagai bilangan bulat. Contohnya, `4.5` disimpan sebagai `45`.
 
 ### 4.2 Format tampilan
 
-`formatRupiah()` mengubah `25000` menjadi string `25.000`. `tampilHarga()` menambahkan awalan `Rp`, sehingga hasil akhirnya menjadi `Rp25.000`.
+`tampilHarga()` menambahkan awalan `Rp` pada nominal tanpa pemisah ribuan, misalnya `25000` ditampilkan sebagai `Rp25000`.
 
 `tampilJenis(int jenis)` mengubah angka jenis menu menjadi `Makanan`, `Minuman`, atau `Cemilan`.
 
@@ -223,7 +225,7 @@ Contoh:
 - diskon `HEMAT10`;
 - diskon `MAKAN20`.
 
-Fungsi `tambahMenu(int indeks, int harga, int jenis)` mengatur harga, jenis, dan status tersedia pada menu yang diberikan.
+`dataAwal()` mengisi nama, harga, jenis, dan status tersedia secara langsung pada indeks menu yang sama.
 
 Perubahan dan transaksi baru bersifat sementara. Setelah program ditutup dan dijalankan lagi, semua array kembali ke data awal.
 
@@ -379,7 +381,7 @@ Setelah transaksi disimpan, pemakaian diskon bertambah satu. Jika diskon mencapa
 
 ### 7.8 Rating
 
-`beriRating()` membaca rating `1.0` sampai `5.0`. `inputRating()` mengubah satu angka setelah titik desimal menjadi dua digit penyimpanan.
+`beriRating()` membaca rating `1.0` sampai `5.0`. Nilai yang dimasukkan dibulatkan ke satu angka di belakang koma dan disimpan dalam bentuk bilangan bulat.
 
 Contoh:
 
